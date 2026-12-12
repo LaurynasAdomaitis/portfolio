@@ -1,0 +1,195 @@
+:root {
+    --page: #eef2f6;
+    --surface: #fff;
+    --ink: #141d2e;
+    --muted: #465672;
+    --line: #dce3ed;
+    --accent: #284877;
+    --hire: #b93638;
+    --shadow: 0 2px 6px #20335012;
+}
+
+[data-bs-theme="dark"] {
+    --page: #171f2d;
+    --surface: #212c3e;
+    --ink: #f5f7fc;
+    --muted: #c1cee5;
+    --line: #394861;
+    --accent: #a7cbff;
+    --hire: #b93638;
+    --shadow: 0 2px 8px #0002;
+}
+
+body { background: var(--page); color: var(--ink); }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+section[id] { scroll-margin-top: 5rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.site-header { background: var(--page); }
+.top-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: .5rem;
+    min-height: 3.75rem;
+    padding: .5rem clamp(.75rem, 3vw, 2rem);
+}
+.profile-links { display: flex; gap: .45rem; }
+.icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+}
+.icon-button:hover { background: var(--line); color: var(--accent); }
+.menu-toggle { background: transparent; box-shadow: none; font-size: 1.3rem; }
+.theme-button {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 2.75rem;
+    height: 1.5rem;
+    padding: .15rem .25rem;
+    border: 1px solid currentColor;
+    border-radius: 2rem;
+    font-size: .65rem;
+    color: var(--accent);
+}
+.theme-button:hover { background: var(--surface); border-color: currentColor; color: var(--accent); }
+.theme-knob { position: absolute; right: .15rem; width: 1rem; height: 1rem; border-radius: 50%; background: currentColor; }
+[data-bs-theme="dark"] .theme-knob { left: .15rem; right: auto; }
+.hire-button {
+    justify-self: end;
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--hire);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #982c30;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #982c30;
+}
+.hire-button { border-radius: 2rem; font-weight: 700; padding-inline: 1rem; }
+.section-menu { position: fixed; z-index: 1; left: 1rem; top: clamp(5rem, 27vh, 15rem); width: 5rem; }
+.section-menu nav { background: var(--surface); border: 1px solid var(--line); border-radius: .65rem; padding: .3rem; box-shadow: var(--shadow); }
+.section-menu a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: .38rem .1rem;
+    border-radius: .35rem;
+    color: var(--muted);
+    font-size: .65rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+.section-menu .bi { font-size: .95rem; }
+.section-menu a:hover, .section-menu a:focus-visible { background: var(--page); color: var(--accent); }
+
+.portfolio-content { width: min(52rem, calc(100% - 2rem)); margin-inline: auto; }
+.hero, .content-section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+    box-shadow: var(--shadow);
+    padding: clamp(1.25rem, 4vw, 2.75rem);
+    margin-bottom: 1.5rem;
+}
+.hero { position: relative; margin-top: 4.25rem; padding-top: 4.6rem; text-align: center; }
+.portrait {
+    position: absolute;
+    inset: 0 auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: 7rem;
+    height: 7rem;
+    border: .3rem solid var(--surface);
+    border-radius: 50%;
+    object-fit: cover;
+}
+h1, h2 { font-weight: 800; letter-spacing: -.025em; }
+h1 { font-size: clamp(1.65rem, 4vw, 2rem); }
+h2 { font-size: clamp(1.4rem, 3vw, 1.75rem); }
+h3 { font-size: 1.05rem; font-weight: 750; }
+.hero-intro, .project-intro { max-width: 57ch; margin: .75rem auto 1.2rem; color: var(--muted); }
+#projects > h2, #project-status { text-align: center; }
+.project-intro { text-align: center; }
+.project-filters { justify-content: center; }
+.project-filters .btn { font-size: .8rem; }
+#projects .card { --bs-card-bg: var(--surface); --bs-card-border-color: var(--line); overflow: hidden; }
+#projects .card-body { min-width: 0; padding: 1rem; }
+#projects .card-title { margin: .45rem 0; }
+#projects summary { color: var(--accent); cursor: pointer; font-weight: 650; }
+#projects details > :not(summary) { margin-top: .5rem; }
+.project-cover {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 5rem;
+    color: #fff;
+    font-size: clamp(2rem, 6vw, 4rem);
+}
+
+@media (min-width: 576px) {
+    #projects .card {
+        display: grid;
+        grid-template-columns: minmax(7rem, 23%) minmax(0, 1fr);
+    }
+
+    .project-cover {
+        height: 100%;
+        min-height: 7rem;
+    }
+}
+.cover-app { background: linear-gradient(140deg, #123f53, #225c64); }
+.cover-web { background: linear-gradient(140deg, #3e365b, #635889); }
+.cover-data { background: linear-gradient(140deg, #172c4f, #406294); }
+.cover-portfolio { background: linear-gradient(140deg, #55394b, #775470); }
+.card-text, .site-footer { color: var(--muted); }
+.skill { padding: .35rem .7rem; border: 1px solid var(--line); border-radius: 2rem; }
+
+@media (min-width: 768px) {
+    .education-modules {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .education-modules > .col {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: 1 / span 7;
+        width: 100%;
+    }
+
+    .education-modules .list-group {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: 2 / -1;
+    }
+
+    .education-modules .list-group-item {
+        display: flex;
+        align-items: center;
+    }
+}
+.site-footer { padding-block: .25rem 1.5rem; }
+
+@media (max-width: 959px) {
+    .section-menu { position: absolute; top: 100%; }
+}
+
+@media (min-width: 960px) and (max-width: 1040px) {
+    .portfolio-content { width: calc(100% - 12rem); }
+}
+
+@media (max-width: 360px) {
+    .top-bar { padding-inline: .5rem; }
+    .profile-links { gap: .25rem; }
+    .profile-links .icon-button { width: 1.85rem; height: 1.85rem; }
+    .hire-button { padding-inline: .65rem; }
+}

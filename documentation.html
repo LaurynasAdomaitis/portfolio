@@ -1,49 +1,145 @@
-<!doctype html>
-<html lang="en" data-bs-theme="dark">
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Portfolio submission notes | Laurynas Adomaitis</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>Portfolio documentation | Laurynas Adomaitis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="css/style.css" rel="stylesheet"/>
 </head>
 <body>
-    <main class="container py-5">
-        <h1>Portfolio submission notes</h1>
-        <p>Laurynas Adomaitis · Data Visualisation CA 2</p>
-        <a href="index.html">Open the portfolio</a>
-        <section class="content-section">
-            <h2>How I used Bootstrap</h2>
-            <p>I used Bootstrap for the layout and individual components, and wrote my own CSS for the colours, spacing and overall design. I didn’t use a pre-made Bootstrap template.</p>
-            <ul>
-                <li><strong>Grid and spacing:</strong> I used these to arrange the content. For example, the Year 3 and Year 4 module lists sit side by side on wider screens and stack on phones.</li>
-                <li><strong>Cards, badges and buttons:</strong> I gave each project its own card with a year badge so visitors can scan the list quickly. The year buttons let visitors narrow the list without leaving the page.</li>
-                <li><strong>List groups and responsive table:</strong> I used list groups to separate the modules clearly. I used a table for achievements because each entry has a name and a category, and wrapped it so it can scroll if it runs out of room on a small screen.</li>
-                <li><strong>Collapse and modal:</strong> I used Bootstrap’s Collapse component for the section menu so it can be tucked away. The “Hire me” button opens a contact modal from the top of the page, so visitors don’t need to scroll down to find my details.</li>
-                <li><strong>Bootstrap Icons:</strong> I used icons next to the section names to help visitors scan the menu. The icon-only controls and profile links have text labels for screen readers.</li>
-            </ul>
-        </section>
-        <section class="content-section">
-            <h2>What I added with JavaScript</h2>
-            <p>I wrote the theme switch and the project filter separately from Bootstrap’s built-in interactions.</p>
-            <ul>
-                <li><strong>Light and dark mode:</strong> I change the page’s theme when the visitor clicks the switch. I save the choice in local storage so it stays the same after a refresh. If storage is unavailable, the switch still works for the current visit.</li>
-                <li><strong>Project filter:</strong> I tagged each project with its year. When a visitor selects a year, my script hides the other projects, highlights the selected filter and updates the result count without reloading the page. That count also gives screen readers feedback when the results change.</li>
-                <li><strong>Mobile menu:</strong> I added a small script that closes the section menu after a visitor chooses a link on a narrow screen, so it doesn’t cover the section they’ve just opened.</li>
-            </ul>
-        </section>
-        <section class="content-section">
-            <h2>Why I designed the page this way</h2>
-            <ul>
-                <li><strong>One-page navigation:</strong> I kept the portfolio on one page and used section links so visitors can jump straight to what they need. The header stays visible while scrolling.</li>
-                <li><strong>Project layout:</strong> I put each project on its own row so longer titles and descriptions have more room. On phones, the icon moves above the text. I used HTML’s built-in expandable sections for longer write-ups so the main list is quick to scan.</li>
-                <li><strong>Contact links:</strong> I listed my details directly in the Contact section and made the email, phone and LinkedIn links clickable. The email icon at the top jumps to that section.</li>
-            </ul>
-        </section>
-        <section class="content-section">
-            <h2>Hosted URL</h2>
-            <p>I’ll add the live link here once I publish my portfolio.</p>
-        </section>
-    </main>
+<main class="container py-4">
+    <header class="content-section">
+        <p>TU Dublin · Data Visualisation CA 2 (40%)</p>
+        <h1>Portfolio documentation</h1>
+        <p>Laurynas Adomaitis · December 2026</p>
+        <a href="index.html">Open portfolio</a>
+        <a href="https://laurynasadomaitis.github.io/portfolio/">Live website</a>
+    </header>
+
+    <nav aria-label="Documentation contents" class="content-section">
+        <h2>Contents</h2>
+        <ol>
+            <li><a href="#overview">Overview and objectives</a></li>
+            <li><a href="#bootstrap">Bootstrap components and utilities</a></li>
+            <li><a href="#javascript">Custom JavaScript functionality</a></li>
+            <li><a href="#design">Design and user experience</a></li>
+            <li><a href="#responsive">Responsive design</a></li>
+            <li><a href="#accessibility">Accessibility</a></li>
+            <li><a href="#testing">Testing and evaluation</a></li>
+            <li><a href="#hosting">Hosting and project structure</a></li>
+        </ol>
+    </nav>
+
+    <section class="content-section" id="overview">
+        <h2>1. Overview and objectives</h2>
+        <p>I developed a one-page interactive portfolio to present my computing background, technical skills, projects and work experience to potential employers. My objective was to create an online CV that is easy to navigate, professionally presented and usable across different screen sizes.</p>
+        <p>I used HTML5, CSS3, JavaScript and Bootstrap 5.3.8, with Bootstrap Icons 1.13.1 as a supporting library. I designed the layout and wrote custom styling rather than using a pre-built Bootstrap template. The portfolio contains eight main content sections: the hero, featured projects, about me, education, experience, skills and achievements, contact, and interests.</p>
+    </section>
+
+    <section class="content-section" id="bootstrap">
+        <h2>2. Bootstrap components and utilities</h2>
+        <p>I used Bootstrap as the foundation for the interface, combining its components and responsive utilities with custom CSS to achieve a consistent appearance.</p>
+        <ul>
+            <li><strong>Grid system:</strong> row, col, row-cols-1 and row-cols-md-2 organise projects and academic modules. The education columns adapt to the available screen width.</li>
+            <li><strong>Cards:</strong> card, card-body, card-title and card-text provide a repeated structure for individual projects, making them easier to compare and scan.</li>
+            <li><strong>Badges:</strong> badge text-bg-secondary identifies the academic year of each project without requiring visitors to read the full description.</li>
+            <li><strong>Buttons:</strong> btn, btn-outline-secondary and the active state provide consistent controls for filtering, navigation, theme switching and the Hire me action. Some buttons use additional custom styling.</li>
+            <li><strong>List groups:</strong> list-group, list-group-flush and list-group-item separate academic modules into readable lists.</li>
+            <li><strong>Tables:</strong> table, align-middle and caption-top structure training, certifications and hackathon achievements by name and category.</li>
+            <li><strong>Responsive tables:</strong> table-responsive allows the achievements table to scroll horizontally if necessary rather than forcing the entire page to overflow.</li>
+            <li><strong>Collapse:</strong> The collapse component allows the section navigation to be opened or closed through a menu button using Bootstrap data attributes.</li>
+            <li><strong>Modal:</strong> The Hire me button opens a centred contact dialog using modal, modal-dialog-centered, modal-content, modal-header, modal-body and btn-close. Visitors can obtain my contact information without leaving their current position.</li>
+            <li><strong>Positioning utilities:</strong> sticky-top keeps the header available while scrolling. I combined this with custom positioning for the section navigation.</li>
+            <li><strong>Layout and spacing utilities:</strong> Flexbox, wrapping, gaps, margins and alignment classes such as d-flex, flex-wrap, gap-2 and g-3 maintain consistent spacing and accommodate different screen widths.</li>
+            <li><strong>Typography and colour utilities:</strong> Classes such as small, fw-bold, h6, fs-5, text-body-secondary and text-break distinguish supporting information and improve readability.</li>
+            <li><strong>Colour modes:</strong> I use Bootstrap's data-bs-theme attribute alongside custom CSS variables to support light and dark appearances.</li>
+            <li><strong>Bootstrap Icons:</strong> This separate supporting library supplies icons for project illustrations, profile links, navigation and theme controls. Navigation icons are accompanied by text labels.</li>
+        </ul>
+    </section>
+
+    <section class="content-section" id="javascript">
+        <h2>3. Custom JavaScript functionality</h2>
+        <p>I implemented two main JavaScript features independently of Bootstrap's built-in interactive components. Both are contained in js/script.js.</p>
+        <h3>3.1 Light and dark mode</h3>
+        <p>I created a theme switch to allow visitors to choose their preferred appearance. An event listener responds to the theme button and calls my applyTheme() function, which changes the root element's data-bs-theme attribute. Custom CSS variables then update the page background, surface colours, text and borders.</p>
+        <p>I store the selected theme in localStorage under the key la-portfolio-theme, allowing the preference to be restored after refreshing the page. I use exception handling so that theme switching continues to work for the current page if local storage is unavailable. The button's accessible label and title also update to describe the next available action.</p>
+        <h3>3.2 Dynamic project filtering</h3>
+        <p>I added a project filter to help visitors browse the portfolio by academic year. Each project has a data-year attribute, and each filter button has a corresponding data-filter value. When a button is clicked, the filterProjects() function compares the selected value with each project's year and updates its hidden property.</p>
+        <p>The same function updates the active filter, its aria-pressed state and the visible project count. Selecting All years restores the complete list. This is a dynamic content feature because the displayed projects and result count change in response to user input without reloading the page. The underlying project content is already present in HTML; it is not retrieved from an external API.</p>
+        <h3>3.3 Additional mobile navigation behaviour</h3>
+        <p>I used window.matchMedia() to detect widths of 959 pixels or less. On smaller screens the script initially closes the menu when Bootstrap is available, and closes it again after a visitor selects a section link. This prevents the expanded menu from obscuring the selected content. This enhancement uses Bootstrap's Collapse API and is separate from my two independently implemented features.</p>
+    </section>
+
+    <section class="content-section" id="design">
+        <h2>4. Design and user experience</h2>
+        <p>I designed the website around the needs of a potential employer who may want to quickly review my technical experience or find my contact information. I placed the hero and featured projects near the beginning, followed by supporting information and personal interests.</p>
+        <h3>Visual hierarchy and consistency</h3>
+        <p>I used a prominent name and portrait in the hero, clear section headings, smaller project titles and muted supporting text. Repeated card layouts, rounded borders and consistent spacing create a recognisable structure. The red Hire me button is visually distinct from the surrounding controls, drawing attention to the primary contact action.</p>
+        <h3>Proximity, contrast and white space</h3>
+        <p>I grouped related information into separate panels and kept individual project descriptions together with their titles and year badges. The light and dark colour palettes distinguish page backgrounds from content surfaces. Padding and gaps reduce visual clutter, while the limited content width prevents text from stretching across the entire desktop display.</p>
+        <h3>Recognition, user control and feedback</h3>
+        <p>I combined familiar icons with labelled section links so visitors can recognise destinations quickly. The sticky header, section menu and Back to top link provide multiple navigation options. The project filters highlight the current selection and display a result count, giving immediate feedback about the content being shown.</p>
+        <h3>Progressive disclosure</h3>
+        <p>I placed longer descriptions of selected projects inside native HTML details and summary elements. Visitors can read a short overview first and expand the technical information if it is relevant to them. These are native HTML features, not Bootstrap or custom JavaScript components.</p>
+    </section>
+
+    <section class="content-section" id="responsive">
+        <h2>5. Responsive design</h2>
+        <p>I combined Bootstrap's responsive grid with CSS media queries, flexible widths, wrapping and clamp() sizing. The viewport meta tag allows the layout to adapt to mobile device widths.</p>
+        <ul>
+            <li><strong>360px and below:</strong> Header spacing and profile controls become more compact.</li>
+            <li><strong>Below 576px:</strong> Project illustrations appear above their descriptions.</li>
+            <li><strong>576px and above:</strong> Project cards use a horizontal CSS grid layout with illustrations beside the text.</li>
+            <li><strong>768px and above:</strong> Education modules appear in two columns, with CSS subgrid used to align the rows.</li>
+            <li><strong>959px and below:</strong> The navigation moves beneath the header as a collapsible menu.</li>
+            <li><strong>960px and above:</strong> The section navigation uses fixed side positioning. Between 960px and 1040px, the main content width is reduced to accommodate it.</li>
+        </ul>
+    </section>
+
+    <section class="content-section" id="accessibility">
+        <h2>6. Accessibility</h2>
+        <p>I used semantic HTML elements, descriptive headings and labelled navigation regions to communicate the structure of the page. I provided alternative text for my portrait and accessible labels for icon-only controls, while marking decorative icons with aria-hidden="true".</p>
+        <p>The project filters expose their selected state through aria-pressed, and the result count uses role="status" to provide feedback to assistive technologies. I added a visible :focus-visible outline for keyboard users, scoped table headings and descriptive labels for the contact modal.</p>
+        <p>The filters are initially hidden until JavaScript is initialised, so the project list remains readable if the custom script is unavailable. These measures are intended to improve accessibility; I have not established formal WCAG conformance.</p>
+    </section>
+
+    <section class="content-section" id="testing">
+        <h2>7. Testing and evaluation</h2>
+        <p>I checked the website on mobile and confirmed that the implemented interactive features work. I also corrected grammatical errors during the final review.</p>
+        <ul>
+            <li><strong>Mobile layout:</strong> Content adapts to a smaller screen.</li>
+            <li><strong>Theme switch:</strong> Visitors can change between light and dark modes.</li>
+            <li><strong>Project filtering:</strong> The project selection and result count update.</li>
+            <li><strong>Contact modal:</strong> The Hire me control opens the contact dialog.</li>
+            <li><strong>Navigation:</strong> Section links and the collapsible menu operate correctly.</li>
+            <li><strong>Project details:</strong> Additional technical information can be expanded.</li>
+        </ul>
+<p>Overall, I am satisfied with the outcome of my portfolio website. The combination of Bootstrap, custom CSS and JavaScript allowed me to create a professional,
+     responsive and interactive website with a consistent design. Developing this portfolio helped me improve my understanding of web design, accessibility and user experience.
+      The website also serves a practical purpose beyond this assignment, as I can continue to update it throughout my professional career.</p>
+    </section>
+
+    <section class="content-section" id="hosting">
+        <h2>8. Hosting and project structure</h2>
+        <p>I hosted the website with Github Pages because I found it accessible and familiar, and it is a static website. I can also share it with my potential future employers.</p>
+        <p><strong>Hosted URL:</strong> <a href="https://laurynasadomaitis.github.io/portfolio/">https://laurynasadomaitis.github.io/portfolio/</a></p>
+        <ul>
+            <li><strong>index.html:</strong> Main portfolio content and Bootstrap markup.</li>
+            <li><strong>css/style.css:</strong> Custom theme, layout, responsive rules and visual styling.</li>
+            <li><strong>js/script.js:</strong> Theme switching, project filtering and mobile navigation behaviour.</li>
+            <li><strong>images/SELFIE.jpg:</strong> Profile photograph.</li>
+            <li><strong>documentation.html:</strong> Separate assessment documentation.</li>
+        </ul>
+        <h3>Technical references</h3>
+        <p>Reference documentation for the libraries used: <a href="https://getbootstrap.com/docs/5.3/">Bootstrap 5.3 documentation</a> and <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a>.</p>
+    </section>
+
+    <footer>
+        <span>Laurynas Adomaitis · Data Visualisation CA 2</span>
+        <a href="#">Back to top ↑</a>
+    </footer>
+
+</main>
 </body>
 </html>
